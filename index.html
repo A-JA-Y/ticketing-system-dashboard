@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ticketing System</title>
+
+    
+
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body class="bg-gray-100 min-h-screen flex flex-col">
+    
+    
+    <nav class="bg-blue-600 text-white p-4 shadow-lg ">
+      <div class="container mx-auto flex justify-between items-center">
+        <h1 class="text-3xl font-bold">Ticketing System</h1>
+        <button
+          id="addTicketBtn"
+          class="bg-blue-800 hover:bg-blue-900 text-white font-semibold py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105"
+        >
+          + Add New Ticket
+        </button>
+      </div>
+    </nav>
+
+   
+    <main class="kanban-board container mx-auto mt-6 flex-grow">
+      
+      <div id="todo-column" class="kanban-column" data-stage="todo">
+        <h2 class="kanban-column-header">To Do</h2>
+        <div class="kanban-tickets" id="tickets-todo">
+          
+        </div>
+      </div>
+
+      
+      <div
+        id="in-progress-column"
+        class="kanban-column"
+        data-stage="in-progress"
+      >
+        <h2 class="kanban-column-header">In Progress</h2>
+        <div class="kanban-tickets" id="tickets-in-progress">
+          
+        </div>
+      </div>
+
+      
+      <div id="done-column" class="kanban-column" data-stage="done">
+        <h2 class="kanban-column-header">Done</h2>
+        <div class="kanban-tickets" id="tickets-done">
+          
+        </div>
+      </div>
+    </main>
+
+   
+    <div id="ticketModal" class="modal-overlay">
+      <div class="modal-content">
+        <h2 id="modal-title" class="modal-header">Create New Ticket</h2>
+        <form id="ticketForm" class="modal-body">
+          <input type="hidden" id="ticketId" />
+          <label for="ticketTitle">Title</label>
+          <input
+            type="text"
+            id="ticketTitle"
+            placeholder="Enter ticket title"
+            required
+          />
+
+          <label for="ticketDescription">Description</label>
+          <textarea
+            id="ticketDescription"
+            rows="4"
+            placeholder="Enter ticket description"
+          ></textarea>
+
+          <label for="ticketStage">Stage</label>
+          <select id="ticketStage">
+            <option value="todo">To Do</option>
+            <option value="in-progress">In Progress</option>
+            <option value="done">Done</option>
+          </select>
+
+          <div class="modal-footer">
+            <button type="button" id="cancelBtn" class="modal-btn cancel">
+              Cancel
+            </button>
+            <button type="submit" id="saveBtn" class="modal-btn save">
+              Save Ticket
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <script src="script.js"></script>
+
+    
+  </body>
+</html>
